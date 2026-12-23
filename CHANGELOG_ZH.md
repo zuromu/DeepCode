@@ -4,6 +4,12 @@ DeepCode 的主要变化，最新的在前，每天一条。正式版本号写�
 PyPI 上的包名是 [deepcode-hku](https://pypi.org/project/deepcode-hku/)。
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2026-12-24 · Goal 遇到审批时不再一直等待
+
+- **无界面的 Goal 不再无限等待审批。** 工具审批挂起时，`deepcode loop` 仍在轮询
+  Goal，需要审批的命令永远不会结束，也没有任何提示。现在它会像 `deepcode exec`
+  一样处理：在终端里询问，无人可答时直接拒绝。(#444)
+
 ## 2026-12-23 · 通过网关使用 Claude 时不再丢失 Skill 和环境信息
 
 - **相邻消息会合并，不再互相覆盖。** DeepCode 会把选中的 Skill 或环境信息放在你的

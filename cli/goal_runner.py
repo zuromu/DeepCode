@@ -11,6 +11,7 @@ from pathlib import Path
 
 import threading
 import time
+from cli.exec_cli import _approval_decider
 from cli.rpc_models import from_view
 from cli.service_thread_client import ServiceThreadClient
 from core.application.errors import GoalNotFoundError, InvalidArgumentError
@@ -183,6 +184,12 @@ def _execute(options, on_progress, on_event, detached) -> GoalRunResult:
                 raise InvalidArgumentError("The attached Goal was cleared or replaced")
             goal = current
             client.drain_events()
+            # A Goal run is headless, like exec: an approval nobody answers
+            # would otherwise keep the Goal unsettled for ever.
+            approval = client.pending_approval()
+            while approval is not None:
+                client.respond_to_approval(approval.id, _approval_decider(approval))
+                approval = client.pending_approval()
             settled = state["executionSettled"]
             if (
                 on_progress

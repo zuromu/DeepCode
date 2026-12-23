@@ -5,6 +5,14 @@ Released versions are named in the entry title; the version on PyPI is
 [deepcode-hku](https://pypi.org/project/deepcode-hku/). 中文版见
 [CHANGELOG_ZH.md](CHANGELOG_ZH.md).
 
+## 2026-12-24 · Goals that answer an approval instead of waiting
+
+- **A headless Goal no longer waits for ever on an approval.** `deepcode loop`
+  polled the Goal while a tool approval stayed pending, so a command that
+  needed one never finished and nothing said why. The run now answers it like
+  `deepcode exec`: it asks in a terminal, and denies the approval when nobody
+  can answer. (#444)
+
 ## 2026-12-23 · Skills and context reach Claude through gateways
 
 - **Messages are joined, not replaced.** DeepCode puts a selected Skill or the
