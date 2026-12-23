@@ -103,7 +103,6 @@ class AnthropicProvider(LLMProvider):
         client_kw: dict[str, Any] = {}
         if api_key:
             client_kw["api_key"] = api_key
-            client_kw["auth_token"] = ""
         if api_base:
             client_kw["base_url"] = api_base
         if extra_headers:
