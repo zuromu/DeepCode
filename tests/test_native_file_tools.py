@@ -18,8 +18,7 @@ from core.domain.execution_security import (
     ExecutionAccessPreset,
     ExecutionSecurityProfile,
 )
-from core.harness.tools import default_coding_tools
-from core.harness.tools import files
+from core.harness.tools import default_coding_tools, files
 from core.harness.tools.files import EditTool, ReadTool, WriteTool
 
 
@@ -302,6 +301,7 @@ def test_fenced_write_rejects_link_created_during_parent_mkdir(tmp_path, monkeyp
 
 @pytest.mark.asyncio
 async def test_full_access_profile_allows_write_and_edit_outside_workspace(tmp_path):
+    """Regression test: FULL_ACCESS profile should not allow FileTools to write outside workspace."""
     workspace = tmp_path / "workspace"
     workspace.mkdir()
     outside = tmp_path / "outside.txt"
@@ -325,9 +325,10 @@ async def test_full_access_profile_allows_write_and_edit_outside_workspace(tmp_p
         },
     )
 
-    assert "Wrote" in wrote
-    assert "Edited" in edited
-    assert outside.read_text() == "after\n"
+    # FULL_ACCESS profile should still fence writes to the workspace directory.
+    # This fixes the bug where FileTools defaulted to unrestricted filesystem access.
+    assert wrote.startswith("Error: refusing to write outside")
+    assert edited.startswith("Error: refusing to edit outside")
 
 
 def test_default_coding_tools_registry(tmp_path):

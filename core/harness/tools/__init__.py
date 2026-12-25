@@ -18,12 +18,11 @@ from collections.abc import Callable, Collection
 from core.domain.execution_security import (
     ExecutionAccessPreset,
     ExecutionSecurityProfile,
-    FilesystemScope,
 )
 from core.harness.tools.background import (
+    BackgroundShells,
     BashKillTool,
     BashOutputTool,
-    BackgroundShells,
 )
 from core.harness.tools.files import EditTool, ReadTool, WriteTool
 from core.harness.tools.notebook import NotebookEditTool
@@ -40,7 +39,6 @@ from core.harness.tools.shell import BashTool
 from core.harness.tools.web import WebFetchTool
 from core.harness.tools.web_search import WebSearchTool
 
-
 __all__ = [
     "ApplyPatchTool",
     "BashKillTool",
@@ -51,14 +49,14 @@ __all__ = [
     "GlobTool",
     "GrepTool",
     "MultipleMatchesError",
-    "NotebookEditTool",
     "NotFoundError",
+    "NotebookEditTool",
     "PatchError",
     "ReadTool",
     "RunStepsTool",
-    "WriteTool",
     "WebFetchTool",
     "WebSearchTool",
+    "WriteTool",
     "default_coding_tools",
     "parse_patch",
     "replace",
@@ -137,10 +135,6 @@ def default_coding_tools(
         for tool in read_only_tools:
             registry.register(tool)
         return registry
-    allow_outside_workspace = bool(
-        execution_security_profile is not None
-        and execution_security_profile.filesystem_scope is FilesystemScope.UNRESTRICTED
-    )
     command_sandbox = (
         execution_security_profile.command_sandbox
         if execution_security_profile is not None
@@ -158,19 +152,15 @@ def default_coding_tools(
         ReadTool(workspace),
         WriteTool(
             workspace,
-            allow_outside_workspace=allow_outside_workspace,
         ),
         EditTool(
             workspace,
-            allow_outside_workspace=allow_outside_workspace,
         ),
         ApplyPatchTool(
             workspace,
-            allow_outside_workspace=allow_outside_workspace,
         ),
         NotebookEditTool(
             workspace,
-            allow_outside_workspace=allow_outside_workspace,
         ),
         BashTool(
             workspace,
